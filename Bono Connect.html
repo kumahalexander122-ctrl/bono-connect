@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bono Connect</title>
+<meta name="claude:search" content="Bono Connect is a lightweight mobile app for communities in Ghana’s Bono Region. People find local workers such as masons, plumbers and electricians, browse jobs and apprenticeships, search by town, register businesses and view featured listings. It has a blue and white design with large buttons and a simple admin dashboard. Similar to a local services directory or classifieds app.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--b:#0b5ed7;--bt:#fff;--bg:#f2f7ff;--cd:#fff;--tx:#0f1f3a;--mu:#5a6b85;--bd:#d3e0f4;--ok:#0a8a4a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--b:#5aa0ff;--bt:#06162e;--bg:#0b1627;--cd:#13233b;--tx:#eaf1ff;--mu:#9db2d2;--bd:#25395b;--ok:#3ddc84;color-scheme:dark}}
+:root[data-theme="dark"]{--b:#5aa0ff;--bt:#06162e;--bg:#0b1627;--cd:#13233b;--tx:#eaf1ff;--mu:#9db2d2;--bd:#25395b;--ok:#3ddc84;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:90px}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:20px;margin:22px 0 10px}h3{margin:0 0 4px;font-size:18px}
+p{margin:4px 0}.mu{color:var(--mu);font-size:15px}
+.hero{background:var(--b);color:var(--bt);border-radius:20px;padding:20px}
+.hero p{opacity:.92}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:var(--cd);border:2px solid var(--bd);color:var(--tx);border-radius:16px;padding:16px 8px;font:inherit;font-weight:600;min-height:84px}
+.cat span{display:block;font-size:28px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--b);color:var(--bt);border:2px solid var(--b);border-radius:14px;padding:14px;font:inherit;font-weight:700;min-height:52px;width:100%;margin-top:8px}
+.btn.alt{background:transparent;color:var(--b)}
+.btn.sm{padding:10px;min-height:44px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+select,input,textarea{width:100%;font:inherit;padding:14px;border-radius:12px;border:2px solid var(--bd);background:var(--cd);color:var(--tx);margin-top:8px}
+label{display:block;margin-top:10px;font-weight:600}
+.tag{display:inline-block;background:var(--b);color:var(--bt);border-radius:999px;font-size:13px;font-weight:700;padding:2px 10px;margin-bottom:6px}
+.tag.g{background:transparent;color:var(--ok);border:1px solid var(--ok)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.chip{flex:none;border:2px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:999px;padding:10px 16px;font:inherit;font-weight:600}
+.chip.on{background:var(--b);color:var(--bt);border-color:var(--b)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mu);font:inherit;font-size:12px;font-weight:600;padding:10px 0;min-height:60px}
+nav button.on{color:var(--b)}nav span{display:block;font-size:22px}
+.msg{padding:12px;border-radius:12px;margin-top:10px;font-weight:600}
+.msg.ok{background:rgba(10,138,74,.15);color:var(--ok)}.msg.er{background:rgba(220,50,50,.15);color:#d33}
+.stat{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--b)}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+var T=["Sunyani","Berekum","Dormaa Ahenkro","Wenchi","Sampa","Drobo"];
+var C=[["Masonry","🧱"],["Plumbing","🚰"],["Electrical","💡"],["Carpentry","🪚"],["Painting","🎨"],["Cleaning","🧹"]];
+var W=[
+{n:"Kwame Mensah",s:"Masonry",t:"Sunyani",p:"0240000001",y:12,f:1},
+{n:"Akosua Boateng",s:"Painting",t:"Sunyani",p:"0240000002",y:6},
+{n:"Yaw Owusu",s:"Plumbing",t:"Berekum",p:"0240000003",y:9,f:1},
+{n:"Kofi Asante",s:"Electrical",t:"Dormaa Ahenkro",p:"0240000004",y:8},
+{n:"Ama Serwaa",s:"Cleaning",t:"Wenchi",p:"0240000005",y:4},
+{n:"Kojo Appiah",s:"Carpentry",t:"Sunyani",p:"0240000006",y:15},
+{n:"Nana Yeboah",s:"Electrical",t:"Sunyani",p:"0240000007",y:5},
+{n:"Efua Darko",s:"Cleaning",t:"Berekum",p:"0240000008",y:3},
+{n:"Samuel Adjei",s:"Masonry",t:"Drobo",p:"0240000009",y:10},
+{n:"Abena Konadu",s:"Painting",t:"Sampa",p:"0240000010",y:7},
+{n:"Isaac Ofori",s:"Plumbing",t:"Wenchi",p:"0240000011",y:11},
+{n:"Yaa Nyarko",s:"Carpentry",t:"Dormaa Ahenkro",p:"0240000012",y:6}];
+var J=[
+{t:"Site mason needed",o:"Bono Builders Ltd",w:"Sunyani",k:"Job",d:"3-month contract, daily pay."},
+{t:"Electrical apprentice",o:"Kofi Power Works",w:"Dormaa Ahenkro",k:"Apprenticeship",d:"Learn house wiring. 12 months."},
+{t:"Cleaner for guest house",o:"Berekum Lodge",w:"Berekum",k:"Job",d:"Part-time, mornings."},
+{t:"Carpentry apprentice",o:"Appiah Furniture",w:"Sunyani",k:"Apprenticeship",d:"Furniture making. Tools provided."},
+{t:"Painter for new school block",o:"Wenchi Basic School",w:"Wenchi",k:"Job",d:"Two weeks, materials supplied."},
+{t:"Plumbing helper",o:"Owusu Plumbing",w:"Berekum",k:"Apprenticeship",d:"Learn pipe fitting."}];
+var B=[
+{n:"Sunyani Hardware",c:"Building materials",w:"Sunyani",p:"0240000021",d:"Cement, roofing sheets, pipes and paint.",f:1,st:"ok"},
+{n:"Bono Tools & Supplies",c:"Tools",w:"Berekum",p:"0240000022",d:"Quality hand and power tools.",f:0,st:"ok"},
+{n:"Wenchi Cleaning Services",c:"Cleaning",w:"Wenchi",p:"0240000023",d:"Homes, offices and events.",f:0,st:"ok"}];
+try{var sv=localStorage.getItem("bono-biz");if(sv)B=JSON.parse(sv)}catch(e){}
+function save(){try{localStorage.setItem("bono-biz",JSON.stringify(B))}catch(e){}}
+var S={v:"home",s:"",t:"",k:"",m:null};
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function wa(p){return"https://wa.me/233"+p.slice(1)}
+function go(v,o){S.v=v;S.m=null;for(var k in o)S[k]=o[k];draw();scrollTo(0,0)}
+function opts(l,v,a){return'<option value="">'+a+'</option>'+l.map(function(x){return'<option'+(x==v?" selected":"")+'>'+x+'</option>'}).join("")}
+function wCard(w){return'<div class="card">'+(w.f?'<span class="tag">⭐ Featured</span>':'')+'<h3>'+esc(w.n)+'</h3><p>'+w.s+' · '+w.t+'</p><p class="mu">'+w.y+' years’ experience</p><div class="row"><a class="btn sm" href="tel:'+w.p+'">📞 Call</a><a class="btn sm alt" href="'+wa(w.p)+'" target="_blank" rel="noopener">💬 WhatsApp</a></div></div>'}
+function bCard(b){return'<div class="card">'+(b.f?'<span class="tag">⭐ Featured</span>':'')+'<h3>'+esc(b.n)+'</h3><p>'+esc(b.c)+' · '+esc(b.w)+'</p><p class="mu">'+esc(b.d)+'</p><a class="btn sm" href="tel:'+esc(b.p)+'">📞 Call</a></div>'}
+function sortF(a){return a.slice().sort(function(x,y){return(y.f||0)-(x.f||0)})}
+function live(){return B.filter(function(b){return b.st=="ok"})}
+function home(){
+return'<div class="hero"><h1>Welcome to Bono Connect 👋</h1><p>Find trusted workers, jobs, apprenticeships and businesses near you in the Bono Region.</p></div>'+
+'<div class="card"><label>What do you need?</label><select id="hs">'+opts(C.map(function(c){return c[0]}),"","Any service")+'</select><select id="ht">'+opts(T,"","Any town")+'</select><button class="btn" onclick="go(\'workers\',{s:$(\'hs\').value,t:$(\'ht\').value})">🔍 Search workers</button></div>'+
+'<h2>Worker categories</h2><div class="grid">'+C.map(function(c){return'<button class="cat" onclick="go(\'workers\',{s:\''+c[0]+'\',t:\'\'})"><span>'+c[1]+'</span>'+c[0]+'</button>'}).join("")+'</div>'+
+'<h2>Featured</h2>'+sortF(W).filter(function(w){return w.f}).map(wCard).join("")+live().filter(function(b){return b.f}).map(bCard).join("")+
+'<button class="btn" onclick="go(\'jobs\')">💼 Jobs &amp; apprenticeships</button><button class="btn alt" onclick="go(\'biz\')">🏪 Register your business</button>'+
+'<p class="mu" style="margin-top:16px">Sample listings only. Names and numbers are made up.</p>'}
+function workers(){
+var l=sortF(W).filter(function(w){return(!S.s||w.s==S.s)&&(!S.t||w.t==S.t)});
+return'<h1>Find a worker</h1><select onchange="go(\'workers\',{s:this.value})">'+opts(C.map(function(c){return c[0]}),S.s,"All services")+'</select><select onchange="go(\'workers\',{t:this.value})">'+opts(T,S.t,"All towns")+'</select><h2>'+l.length+' found</h2>'+(l.map(wCard).join("")||'<p class="mu">No workers found. Try another town.</p>')}
+function jobs(){
+var l=J.filter(function(j){return(!S.k||j.k==S.k)&&(!S.t||j.w==S.t)});
+return'<h1>Jobs &amp; apprenticeships</h1><div class="chips">'+["","Job","Apprenticeship"].map(function(k){return'<button class="chip'+(S.k==k?" on":"")+'" onclick="go(\'jobs\',{k:\''+k+'\'})">'+(k||"All")+'</button>'}).join("")+'</div><select onchange="go(\'jobs\',{t:this.value})">'+opts(T,S.t,"All towns")+'</select>'+
+(l.map(function(j){return'<div class="card"><span class="tag g">'+j.k+'</span><h3>'+j.t+'</h3><p>'+j.o+' · '+j.w+'</p><p class="mu">'+j.d+'</p><button class="btn sm" onclick="go(\'jobs\')">Apply (coming soon)</button></div>'}).join("")||'<p class="mu">Nothing here yet.</p>')}
+function biz(){
+return'<h1>Businesses</h1>'+sortF(live()).map(bCard).join("")+
+'<h2>Register your business</h2><div class="card"><label>Business name</label><input id="bn"><label>Type of business</label><input id="bc" placeholder="e.g. Hardware shop"><label>Town</label><select id="bw">'+opts(T,"","Choose town")+'</select><label>Phone number</label><input id="bp" type="tel" inputmode="tel" placeholder="024 000 0000"><label>Short advert</label><textarea id="bd" rows="3"></textarea>'+
+'<label style="display:flex;gap:10px;align-items:center"><input id="bf" type="checkbox" style="width:28px;margin:0"> Featured listing (GH₵ 50/month, price to be confirmed)</label><p class="mu">No payment is taken in this version. We will contact you when paid listings open.</p><button class="btn" onclick="reg()">Submit for approval</button>'+(S.m?'<div class="msg '+S.m[0]+'">'+S.m[1]+'</div>':'')+'</div>'}
+function reg(){
+var n=$("bn").value.trim(),p=$("bp").value.replace(/\s/g,""),w=$("bw").value;
+if(!n||!w||!/^0\d{9}$/.test(p)){S.m=["er","Please add the business name, town and a 10-digit phone number."];draw();return}
+B.push({n:n,c:$("bc").value.trim()||"Business",w:w,p:p,d:$("bd").value.trim(),f:0,st:"pending",req:$("bf").checked?1:0});save();
+S.m=["ok","Thank you! Your business will show after approval."];draw()}
+function adm(){
+var pend=B.filter(function(b){return b.st=="pending"});
+return'<h1>Admin dashboard</h1><div class="grid"><div class="stat"><b>'+W.length+'</b>Workers</div><div class="stat"><b>'+J.length+'</b>Jobs</div><div class="stat"><b>'+live().length+'</b>Businesses</div><div class="stat"><b>'+pend.length+'</b>Waiting</div></div>'+
+'<h2>Waiting for approval</h2>'+(B.map(function(b,i){return b.st=="pending"?'<div class="card"><h3>'+esc(b.n)+'</h3><p>'+esc(b.c)+' · '+esc(b.w)+' · '+esc(b.p)+'</p>'+(b.req?'<span class="tag">Wants featured</span>':'')+'<div class="row"><button class="btn sm" onclick="act('+i+',\'ok\')">✔ Approve</button><button class="btn sm alt" onclick="act('+i+',\'del\')">✖ Remove</button></div></div>':""}).join("")||'<p class="mu">Nothing waiting.</p>')+
+'<h2>Featured listings</h2>'+B.map(function(b,i){return b.st=="ok"?'<div class="card"><h3>'+esc(b.n)+'</h3><button class="btn sm'+(b.f?"":" alt")+'" onclick="act('+i+',\'ft\')">'+(b.f?"⭐ Featured (tap to remove)":"Make featured")+'</button></div>':""}).join("")+
+'<p class="mu">Demo only. Add a sign-in before using this for real.</p>'}
+function act(i,a){if(a=="ok")B[i].st="ok";else if(a=="del")B.splice(i,1);else B[i].f=B[i].f?0:1;save();draw()}
+function $(id){return document.getElementById(id)}
+function draw(){
+$("app").innerHTML={home:home,workers:workers,jobs:jobs,biz:biz,admin:adm}[S.v]();
+$("nav").innerHTML=[["home","🏠","Home"],["workers","👷","Workers"],["jobs","💼","Jobs"],["biz","🏪","Business"],["admin","⚙️","Admin"]].map(function(x){return'<button class="'+(S.v==x[0]?"on":"")+'" onclick="go(\''+x[0]+'\',{s:\'\',t:\'\',k:\'\'})"><span>'+x[1]+'</span>'+x[2]+'</button>'}).join("")}
+draw();
+</script>
+</body>
+</html>
